@@ -28,37 +28,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ->execute([$user['id'], $tokenHash]);
 
             $resetLink = rtrim(env('APP_BASE_URL'), '/') . '/reset_password.php?token=' . $rawToken;
+            $emailMessage = "Hello {$user['name']},\n\n"
+                . "You requested a password reset for your SHRUTI account.\n\n"
+                . "Click the link below to reset your password:\n\n"
+                . $resetLink . "\n\n"
+                . "This link will expire in 30 minutes.\n\n"
+                . "If you did not request this, please ignore this email.";
 
-            $ch = curl_init('https://cartify.aadarshsenapati.in/mail_api.php');
-
-        $emailMessage = "Hello {$user['name']},\n\n";
-        $emailMessage .= "You requested a password reset for your Plant Brain account.\n\n";
-        $emailMessage .= "Click the link below to reset your password:\n\n";
-        $emailMessage .= $resetLink . "\n\n";
-        $emailMessage .= "This link will expire in 30 minutes.\n\n";
-        $emailMessage .= "If you did not request this, please ignore this email.";
-        
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => [
-                'email' => $email,
-                'subject' => 'Reset your Plant Brain password',
-                'message' => $emailMessage
-            ],
-            CURLOPT_TIMEOUT => 20,
-        ]);
-        
-        $response = curl_exec($ch);
-        curl_close($ch);
-            log_activity('requested_password_reset');
+            try {
+                send_cartify_mail($email, 'Reset your SHRUTI password', $emailMessage);
+                log_activity('requested_password_reset');
+            } catch (Throwable $ex) {
+                // The generic $message above still shows either way, so this
+                // never reveals whether the account exists. But a silent mail
+                // failure here means the user just never gets their link with
+                // no record of why, so it's worth knowing about on your end.
+                error_log("Password reset email to {$email} failed (non-fatal): " . $ex->getMessage());
+            }
         }
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reset password — Plant Brain</title>
+<title>Reset password, SHRUTI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 <div class="login-wrap">
   <div class="card">
-  <div class="card-header"> <h2>Plant <span>Brain</span></h2> </div>
+  <div class="card-header"> <h2>SHRUTI</h2> </div>
   <div class="card-body">
     <h2 style="padding: 5px 0 25px 0;">Reset your password</h2>
     <?php if ($message): ?><div class="alert alert-success"><?= e($message) ?></div><?php endif; ?>
