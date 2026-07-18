@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+gunicorn
+httpx
+pydantic
+pydantic-settings
+sentence-transformers
+pinecone
+groq
+python-multipart
+pytesseract
+pdf2image
+PyPDF2
+Pillow
