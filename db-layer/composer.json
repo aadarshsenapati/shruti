@@ -1,0 +1,11 @@
+{
+    "name": "plant-brain/db-api",
+    "description": "PHP Database API layer for Plant Brain",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "phpmailer/phpmailer": "^6.9"
+    }
+}
