@@ -4,6 +4,8 @@ A unified asset and operations brain for industrial plants. One place for every 
 
 Built for the AI for Industrial Knowledge Intelligence hackathon problem statement.
 
+<iframe src="https://google.com" width="640" height="480" allow="autoplay" allowfullscreen></iframe>
+
 ### What the name actually means
 
 Each word here maps to something real in the system, not just a fit to the acronym.
